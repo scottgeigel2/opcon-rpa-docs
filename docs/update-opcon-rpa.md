@@ -43,7 +43,7 @@ Read the entry for the version you are updating to **before** running the instal
 |-------|-------------|
 | ACS plugin update | **Not required.** A 1.3.1 Agent works with the plugin you already have |
 | Removed files | **`AutoMapper.dll` and `AutoMapper.xml` are deleted** from `C:\Program Files\RPAAgent\TrayClient`. Update any application allow-list, antivirus exclusion, or monitoring rule that names them |
-| Robot Tasks saved in 1.3.0 | **Re-save a task that nests a non-RPA activity.** A task saved in 1.3.0 that contains a non-RPA activity, such as a custom or third-party activity, inside another activity keeps the execution mode it was saved with until you open it, save it, and publish it again. Then it stays in the foreground. See [Check the execution mode while you build](./robot-task-rpa.md#check-the-execution-mode-while-you-build) |
+| Robot Tasks saved in 1.3.0 | **Re-save a task that nests a non-RPA activity.** A task saved in 1.3.0 that contains a non-RPA activity, such as a custom or third-party activity, inside another activity keeps the execution mode it was saved with until you open it in the editor and save it again. Then it stays in the foreground. See [Check the execution mode while you build](./robot-task-rpa.md#check-the-execution-mode-while-you-build) |
 | Stored task secrets | **Kept when a task is saved.** A stored password or user name that the Agent cannot decrypt is left as stored, and the Agent logs a warning. See [A task secret is left as stored when the task is saved](./troubleshooting-opcon-rpa.md#a-task-secret-is-left-as-stored-when-the-task-is-saved) |
 | Downgrade | **Not supported below 1.3.0.** As with 1.3.0, once 1.3.0 or later has started, an earlier version refuses to open the database. Back up `DataCache` before you update. See [Back Up and Restore the Database](./rpa-backup-restore.md) |
 
@@ -227,7 +227,7 @@ After the service and Tray Client are running, apply any version-specific tasks 
 If you updated to 1.3.1:
 
 - Confirm that no application allow-list, antivirus exclusion, or monitoring rule still names `AutoMapper.dll` or `AutoMapper.xml`. See the [1.3.1 considerations](#131).
-- Open, save, and publish again any Robot Task saved in 1.3.0 that contains a non-RPA activity inside another activity. See the [1.3.1 considerations](#131).
+- Open and save again any Robot Task saved in 1.3.0 that contains a non-RPA activity inside another activity. See the [1.3.1 considerations](#131).
 - Search the Agent log for `could not be migrated` after you save tasks, and re-enter the value on any task it names. See [A task secret is left as stored when the task is saved](./troubleshooting-opcon-rpa.md#a-task-secret-is-left-as-stored-when-the-task-is-saved).
 
 If you updated to 1.3.0:
