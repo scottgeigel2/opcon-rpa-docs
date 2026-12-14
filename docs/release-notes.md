@@ -29,7 +29,7 @@ Release 1.3.1 fixes stored task secrets being erased when a task is saved, Web M
 
 - **CON-2239: Saving a Task No Longer Erases a Stored Secret the Agent Cannot Decrypt** When the Agent saves or imports a task, it re-encrypts the task's stored secrets, such as passwords and user names, with its own encryption. Previously, the Agent replaced a value it could not decrypt with an encrypted empty value, and the original was lost. The Agent now leaves the value as stored and logs a warning that names the task and the field. Values stored by an Agent earlier than 1.2.0, which the Agent can still read, are no longer erased. For more information, see [A task secret is left as stored when the task is saved](./troubleshooting-opcon-rpa.md#a-task-secret-is-left-as-stored-when-the-task-is-saved).
 
-- **CON-2140: Unused Managed Service Account Sign-In Removed** The Agent carried code, inherited from VisualCron, for signing a credential in as a Managed Service Account. No setting turned it on, so no credential could use it. It is removed. Credentials sign in as before. OpCon RPA does not support Managed Service Accounts as credentials.
+- **CON-2140: Unused Managed Service Account Sign-In Removed** Unused code for signing a credential in as a Managed Service Account is removed. No setting used it, so credentials sign in as before.
 
 ##### Why This Matters
 
@@ -39,7 +39,7 @@ Saving a task no longer destroys a password or user name that cannot be recovere
 
 ##### What's New
 
-- **CON-2331: Activities the Editor Cannot Check Keep a Robot Task in the Foreground** Previously, the Agent treated a non-RPA activity placed inside the Then, Else, or Body of another activity as empty. Non-RPA activities include custom and third-party activities, and standard workflow activities such as If or While added by editing the task's XAML. The task could then run in the background, where an activity that needs the desktop fails. Such an activity now keeps the task in the foreground, and the indicator above the workflow designer names it with the reason **not an RPA activity, so it cannot be checked**. A task saved in 1.3.0 keeps the execution mode it was saved with until you open it in the editor and save it again. For more information, see [Check the execution mode while you build](./robot-task-rpa.md#check-the-execution-mode-while-you-build).
+- **CON-2331: Activities the Editor Cannot Check Keep a Robot Task in the Foreground** Previously, the Agent treated a non-RPA activity placed inside the Then, Else, or Body of another activity as empty. Non-RPA activities include custom and third-party activities, and standard workflow activities such as If or While added by editing the task's XAML. The task could then run in the background, where an activity that needs the desktop fails. Such an activity now keeps the task in the foreground, and the indicator above the workflow designer names it with the reason **not an RPA activity, so it cannot be checked**. A task saved in 1.3.0 keeps the execution mode it was saved with until you open it in the editor and select **Save and Publish**. If the OpCon job that runs it is set to a specific version, change the job to the new version or to **Use latest**. For more information, see [Check the execution mode while you build](./robot-task-rpa.md#check-the-execution-mode-while-you-build).
 
 ##### Why This Matters
 
@@ -73,7 +73,7 @@ Read these before you update. They are covered in full in [Update - OpCon RPA Ag
 
 - **CON-2975: AutoMapper Files Removed** The update deletes `AutoMapper.dll` and `AutoMapper.xml` from `C:\Program Files\RPAAgent\TrayClient`. Update any application allow-list, antivirus exclusion, or monitoring rule that names them.
 
-- **CON-2331: Re-Save Robot Tasks Saved in 1.3.0 That Nest a Non-RPA Activity** A Robot Task saved in 1.3.0 that contains a non-RPA activity inside another activity keeps the execution mode it was saved with until you open it in the editor and save it again. Tasks saved before 1.3.0 are not affected, because they run in the foreground.
+- **CON-2331: Re-Save Robot Tasks Saved in 1.3.0 That Nest a Non-RPA Activity** A Robot Task saved in 1.3.0 that contains a non-RPA activity inside another activity keeps the execution mode it was saved with until you open it in the editor and select **Save and Publish**. If the OpCon job that runs it is set to a specific version, change the job to the new version or to **Use latest**. Tasks saved before 1.3.0 are not affected, because they run in the foreground.
 
 - **Do Not Downgrade Below 1.3.0** As with 1.3.0, once 1.3.0 or later has started, an earlier version refuses to open the database. See [Back Up and Restore the Database](./rpa-backup-restore.md).
 
