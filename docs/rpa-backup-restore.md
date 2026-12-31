@@ -39,10 +39,10 @@ To back up the database, complete the following steps:
     Stop-Service RPA.Agent
     ```
 
-4. Copy the folder to an existing backup folder. Include the version you are backing up from in the name of the copy. In this example, the backup folder is `D:\RPABackup` and the version is 1.3.1:
+4. Copy the folder into an existing backup folder that only administrators can read, such as `D:\RPABackup`. Give the copy a new name with the version you are backing up from, the Agent mode, and the date. The name must not exist yet: if it does, PowerShell puts the copy inside the existing one.
 
     ```powershell
-    Copy-Item "C:\Program Files\RPAAgent\DataCache" "D:\RPABackup\DataCache_1.3.1" -Recurse
+    Copy-Item "C:\Program Files\RPAAgent\DataCache" "D:\RPABackup\DataCache_1.3.1_Full_2027-01-15" -Recurse
     ```
 
 5. Start the RPA Agent service again:
@@ -51,7 +51,7 @@ To back up the database, complete the following steps:
     Start-Service RPA.Agent
     ```
 
-6. Move the copy off the RPA host: to a network share, a backup volume, or wherever your organization keeps recovery material. The copy does not keep the folder's restricted permissions, so choose a location that only administrators can read.
+6. Move the copy off the RPA host: to a network share, a backup volume, or wherever your organization keeps recovery material. The copy does not keep the folder's restricted permissions, so choose a location that only administrators can read there too.
 
 The backup is a complete copy of the `DataCache` folder.
 
@@ -62,11 +62,11 @@ Stopping the service first is what makes the copy consistent. The Agent can be r
 :::
 
 :::tip Name the backup after the version it came from
-The Agent refuses to open a database written by a newer version than itself, so a backup is only useful for the version it was taken from. Putting the version in the name, such as `DataCache_1.3.1`, is what makes that obvious a year later.
+The Agent refuses to open a database written by a newer version than itself, so a backup is only useful for the version it was taken from. Putting the version in the name, such as `DataCache_1.3.1_Full_2027-01-15`, is what makes that obvious a year later.
 :::
 
 :::caution A backup opens only on the machine it came from
-The key that encrypts your credentials is stored in the database and can be opened only on the machine that created it. Starting in 1.3.2, it can also be opened only in the Agent mode the backup was taken in. A backup taken in 1.3.1 or earlier restores in either mode. After you [change an Agent's mode](./rpa-background-only-mode.md#switch-modes), take a new backup.
+The key that encrypts your credentials is stored in the database and can be opened only on the machine that created it. Reinstalling Windows counts as a different machine, so [export your tasks](./import-export-tasks-opcon-rpa.md) as well if you plan to rebuild the machine. Starting in 1.3.2, the key can also be opened only in the Agent mode the backup was taken in. A backup taken in 1.3.1 or earlier restores in either mode. After you [change an Agent's mode](./rpa-background-only-mode.md#switch-modes), take a new backup.
 :::
 
 The Agent's own settings live outside this folder, in `C:\Program Files\RPAAgent\appsettings.json`. Copy that file alongside the backup if you want to capture the Agent's configuration as well as its data.
@@ -84,21 +84,29 @@ To restore the database, complete the following steps:
     Rename-Item "C:\Program Files\RPAAgent\DataCache" DataCache.old
     ```
 
-3. Copy your backup into its place. If your backup is a zip file, extract it into `C:\Program Files\RPAAgent` instead, so that a new **DataCache** folder is created.
+3. Confirm the folder is no longer there. The following command returns `False`:
 
     ```powershell
-    Copy-Item "D:\RPABackup\DataCache_1.3.1" "C:\Program Files\RPAAgent\DataCache" -Recurse
+    Test-Path "C:\Program Files\RPAAgent\DataCache"
     ```
 
-4. Confirm the restored folder contains `SQLiteStorage.db`:
+    If it returns `True`, the rename failed. Do not continue: a copy made now goes inside the old folder and restores nothing. Wait a few seconds and repeat step 2. If a `DataCache.old` from an earlier restore is in the way, rename or delete it first.
+
+4. Copy your backup into its place. If your backup is a zip file, extract it into `C:\Program Files\RPAAgent` instead, so that a new **DataCache** folder is created.
+
+    ```powershell
+    Copy-Item "D:\RPABackup\DataCache_1.3.1_Full_2027-01-15" "C:\Program Files\RPAAgent\DataCache" -Recurse
+    ```
+
+5. Confirm the restored folder contains `SQLiteStorage.db`:
 
     ```powershell
     Get-ChildItem "C:\Program Files\RPAAgent\DataCache"
     ```
 
-5. Run the installer for the installed version and select **Repair**. The restored folder does not have the permissions the installer sets, and Repair sets them again.
-6. If the RPA Agent service is not running, start it.
-7. Open the RPA Tray Client and confirm your tasks are listed as expected.
+6. Run the installer for the installed version and select **Repair**. The restored folder does not have the permissions the installer sets, and Repair sets them again. If you gave another account its own permission on the folder, add it again.
+7. If the RPA Agent service is not running, start it.
+8. Open the RPA Tray Client and confirm your tasks are listed as expected.
 
 The Agent runs with the tasks and credentials from the backup.
 
@@ -116,11 +124,13 @@ To return to an earlier version, complete the following steps:
 
 1. Confirm you have a backup taken **before** the update. Without one, stop here — an earlier Agent cannot open the newer database.
 2. Stop the RPA Agent service and close the RPA Tray Client.
-3. Press the Windows key, enter `appwiz.cpl`, and press the **Enter** key.
-4. Select the entry named **RPA Agent** followed by the installed version number — for example **RPA Agent 1.2.0.123** — and select **Uninstall**.
-5. Restore your pre-update backup, following [Restore the database](#restore-the-database) steps 2 to 4, in PowerShell opened as an administrator. The uninstall leaves the `DataCache` folder in place, so the newer database is still there to replace.
-6. Run the installer for the earlier version and complete the installation.
-7. Start the RPA Agent service if it is not running, then confirm your tasks are listed in the Tray Client.
+3. Note every setting you have changed in `C:\Program Files\RPAAgent\appsettings.json`, such as the **Https Url**. The uninstall removes the file.
+4. Press the Windows key, enter `appwiz.cpl`, and press the **Enter** key.
+5. Select the entry named **RPA Agent** followed by the installed version number — for example **RPA Agent 1.2.0.123** — and select **Uninstall**.
+6. Restore your pre-update backup, following [Restore the database](#restore-the-database) steps 2 to 5, in PowerShell opened as an administrator. The uninstall leaves the `DataCache` folder in place, so the newer database is still there to replace.
+7. Run the installer for the earlier version and complete the installation.
+8. Apply the settings you noted in step 3 to the new `appsettings.json`, one setting at a time, and restart the RPA Agent service.
+9. Start the RPA Agent service if it is not running, then confirm your tasks are listed in the Tray Client.
 
 :::caution Credentials added on 1.2.0 do not come back to 1.1.0
 Credentials encrypted by 1.2.0 cannot be decrypted by 1.1.0. Your restored backup contains the credentials as they were before the update, so any credential added or changed while you were on 1.2.0 must be entered again.
@@ -159,8 +169,8 @@ Anywhere off the RPA host that only administrators can read. A backup sitting on
 **Why does the backup's name need a version number?**
 Because a backup can only be restored into the version that wrote it, or a newer one. The Agent refuses to open a database written by a newer version than itself, so knowing which version a backup came from is what makes it usable.
 
-**Can I restore a backup onto a different machine?**
-No. The Agent on the other machine cannot open the encryption key and does not start. To move tasks, see [Importing and Exporting Tasks](./import-export-tasks-opcon-rpa.md).
+**Can I restore a backup onto a different machine, or after reinstalling Windows?**
+No. The Agent cannot open the encryption key there and does not start. To move tasks, see [Importing and Exporting Tasks](./import-export-tasks-opcon-rpa.md).
 
 **Can I restore a 1.1.0 backup onto 1.2.0?**
 Yes. Restoring an older database into a newer Agent is supported — the Agent migrates it at startup and re-stamps the version. It is the other direction that is blocked.

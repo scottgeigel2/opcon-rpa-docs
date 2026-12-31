@@ -175,7 +175,7 @@ For 1.2.0 and every later version this step is not optional. The database record
 
 To back up your RPA Agent settings and database, complete the following steps:
 
-1. Copy the **DataCache** folder, following [Back up the database](./rpa-backup-restore.md#back-up-the-database). Leave the RPA Agent service stopped afterwards.
+1. Copy the **DataCache** folder, following [Back up the database](./rpa-backup-restore.md#back-up-the-database). Skip the step that starts the RPA Agent service again.
 2. Copy `C:\Program Files\RPAAgent\appsettings.json` to the same place as the backup.
 
 You have what you need to return to the version you are updating from. See [Return to an earlier version](./rpa-backup-restore.md#return-to-an-earlier-version).
@@ -242,9 +242,9 @@ After the service and Tray Client are running, apply any version-specific tasks 
 If you updated to 1.3.2:
 
 - Restart the machine if the Agent is in Full mode
-- After the restart, delete the old credential provider logs, the files named `log_interactivelogonCP<yyyymmdd>.txt` in `C:\Windows\System32\log`. A Background only Agent has none
+- After the restart, delete the old credential provider logs, the files named `log_interactivelogonCP<yyyymmdd>.txt` in `C:\Windows\System32\log`. A machine that has only ever had a Background only Agent has none
 - Confirm that any backup program or script that reads the `DataCache` folder still works. See the [1.3.2 considerations](#132)
-- Keep the backup you took in Step 2 until you are satisfied with the update. It is the only way back to the earlier version
+- Keep the backup you took in Step 2 until you are satisfied with the update. It is the only way back to the earlier version. Then delete it, or keep it where only administrators can read it
 
 If you updated to 1.3.1:
 

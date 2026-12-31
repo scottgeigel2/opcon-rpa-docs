@@ -194,9 +194,11 @@ Some of these messages offer to remove `DataCache` to start fresh. That deletes 
 
 To go back to the mode named in the message, complete the following steps:
 
-1. Uninstall the RPA Agent.
-2. Install the same version again, selecting the mode named in the message. See [Step 4 of the installation](./installation-opcon-rpa.md#step-4--install-the-rpa-agent).
-3. Open the Tray Client and confirm your tasks are listed.
+1. Note every setting you have changed in `C:\Program Files\RPAAgent\appsettings.json`, such as the **Https Url**. The uninstall removes the file.
+2. Uninstall the RPA Agent.
+3. Install the same version again, selecting the mode named in the message. See [Step 4 of the installation](./installation-opcon-rpa.md#step-4--install-the-rpa-agent).
+4. Apply the settings you noted in step 1 to the new `appsettings.json`, one setting at a time, and restart the RPA Agent service.
+5. Open the Tray Client and confirm your tasks are listed.
 
 The Agent runs with its tasks and credentials. To move it to the other mode, see [Change an Agent's mode](./rpa-background-only-mode.md#switch-modes).
 

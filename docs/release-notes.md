@@ -21,17 +21,17 @@ tags:
 
 #### Summary
 
-Release 1.3.2 strengthens how the RPA Agent protects the secrets it stores. The API token is kept only as a one-way hash, the encryption key can be opened only by the Agent's own service account, and the database folder can no longer be read by standard users. The credential provider's log moves out of the Windows folder and no longer records user names. The release also adds an uninstall option for changing the Agent mode, and makes **Get Files** and **Get Folders** report how many items they found.
+Release 1.3.2 strengthens how the RPA Agent protects the secrets it stores. The API token is kept only as a one-way hash, the encryption key can be opened only by the Agent's own service account, and access to the database folder is limited to administrators and the service account. The credential provider's log moves out of the Windows folder and no longer records user names. The release also adds an uninstall option for changing the Agent mode, and makes **Get Files** and **Get Folders** report how many items they found.
 
 #### RPA Agent & Tray Client
 
 ##### What's New
 
-- **CON-2360: API Token Stored Only as a One-Way Hash** The Agent stored the API token in encrypted form, which could be decrypted. It now stores only a hash, and the token cannot be read back from the database. The token you already use keeps working. A stored token that cannot be converted is deleted, and the Agent log says to generate a new one. For more information, see [The API token stops working after the update to 1.3.2](./troubleshooting-opcon-rpa.md#api-token-deleted).
+- **CON-2360: API Token Stored Only as a One-Way Hash** The Agent now stores only a hash of the API token instead of an encrypted copy, and the token cannot be read back from the database. The token you already use keeps working. A stored token that cannot be converted is deleted, and the Agent log says to generate a new one. For more information, see [The API token stops working after the update to 1.3.2](./troubleshooting-opcon-rpa.md#api-token-deleted).
 
-- **CON-2657: Encryption Key and Database Folder Restricted** The key that encrypts stored credentials could be opened by any account on the machine that could read the database, and standard users could read the database folder. The key can now be opened only by the account the RPA Agent service runs as, and `DataCache` is limited to SYSTEM and Administrators, plus the service account on a Background only Agent. For more information, see [What the installer changes on the machine](./rpa-permissions.md#what-the-installer-changes-on-the-host).
+- **CON-2657: Encryption Key and Database Folder Restricted** The key that encrypts stored credentials can now be opened only by the account the RPA Agent service runs as, and `DataCache` is limited to SYSTEM and Administrators, plus the service account on a Background only Agent. For more information, see [What the installer changes on the machine](./rpa-permissions.md#what-the-installer-changes-on-the-host).
 
-- **CON-3254: Earlier Copies of the Token and Key Erased from the Database File** The update also erases what the earlier forms of the API token and the encryption key left in the unused space of the database file.
+- **CON-3254: Old Copies of the Token and Key Overwritten** When the update replaces the stored API token and encryption key, it also overwrites the old copies in the database file.
 
 - **CON-3253: Change the Agent Mode and Keep Your Tasks** An uninstall given `PREPAREMODECHANGE=1` prepares the encryption key so that the Agent can be installed again in the other mode with its tasks and credentials. For more information, see [Change an Agent's mode](./rpa-background-only-mode.md#switch-modes).
 
@@ -43,7 +43,7 @@ Release 1.3.2 strengthens how the RPA Agent protects the secrets it stores. The 
 
 ##### Why This Matters
 
-A standard user on the RPA host can no longer copy the database and recover the API token or stored credentials from it.
+Stored credentials and the API token are better protected from other accounts on the RPA host.
 
 #### Robot Task Activities and Variables
 

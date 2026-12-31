@@ -230,7 +230,7 @@ To switch an Agent to the other mode, complete the following steps:
 The Agent runs in the new mode with its tasks and credentials.
 
 :::note Install the other mode soon after the uninstall
-From the uninstall until the new Agent first starts, any account on the machine that can read the `DataCache` folder can open the key. The folder is limited to SYSTEM and Administrators during that time.
+From the uninstall until the new Agent first starts, any account on the machine that can read the `DataCache` folder can open the key. During that time the folder is limited to SYSTEM and Administrators, plus any account you gave its own permission.
 :::
 
 :::caution Do not copy the old appsettings.json over the new one
